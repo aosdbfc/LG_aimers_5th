@@ -1,0 +1,466 @@
+﻿column,process,field,record_type,section,axis,meaning_ko,model_use,audit_ko,source_note
+Set ID,공통,Set ID,traceability,,,제출 및 외부 기록 연결용 제품 행 ID,audit_only,동일 제품·재작업 여부와 키 유일성 확인,public_header
+Wip Line_Dam,Dam,Wip Line,category,,,생산 라인 코드,candidate,라인별 설비·레시피 구성과 불량 표본 수 확인,workbook_header
+Process Desc._Dam,Dam,Process Desc.,category,,,공정 단계 이름,candidate,열의 단계 접미사와 값의 일치 여부 확인,workbook_header
+Equipment_Dam,Dam,Equipment,category,,,공정 설비 코드,candidate,설비 교체와 모델·라인 조합 확인,workbook_header
+Model.Suffix_Dam,Dam,Model.Suffix,category,,,제품 모델·사양 코드,candidate,사양별 기준 범위와 신규 코드 확인,workbook_header
+Workorder_Dam,Dam,Workorder,traceability,,,생산 작업지시 식별자,audit_only,동일 작업지시가 학습·평가에 걸치는지 확인,workbook_header
+Insp. Seq No._Dam,Dam,Insp. Seq No.,traceability,,,검사 순번,audit_only,제품 ID 또는 절대시각과의 관계 확인,workbook_header
+Insp Judge Code_Dam,Dam,Insp Judge Code,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE END POSITION X Collect Result_Dam,Dam,CURE END POSITION X,collected,,X,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_header
+CURE END POSITION X Unit Time_Dam,Dam,CURE END POSITION X,unit_time,,X,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE END POSITION X Judge Value_Dam,Dam,CURE END POSITION X,judgment,,X,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE END POSITION Z Collect Result_Dam,Dam,CURE END POSITION Z,collected,,Z,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_header
+CURE END POSITION Z Unit Time_Dam,Dam,CURE END POSITION Z,unit_time,,Z,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE END POSITION Z Judge Value_Dam,Dam,CURE END POSITION Z,judgment,,Z,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE END POSITION Θ Collect Result_Dam,Dam,CURE END POSITION Θ,collected,,Θ,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_header
+CURE END POSITION Θ Unit Time_Dam,Dam,CURE END POSITION Θ,unit_time,,Θ,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE END POSITION Θ Judge Value_Dam,Dam,CURE END POSITION Θ,judgment,,Θ,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE SPEED Collect Result_Dam,Dam,CURE SPEED,collected,,,경화 이동 속도,candidate,경화 레시피와 단위를 확인,workbook_header
+CURE SPEED Unit Time_Dam,Dam,CURE SPEED,unit_time,,,경화 이동 속도,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE SPEED Judge Value_Dam,Dam,CURE SPEED,judgment,,,경화 이동 속도,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE STANDBY POSITION X Collect Result_Dam,Dam,CURE STANDBY POSITION X,collected,,X,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_header
+CURE STANDBY POSITION X Unit Time_Dam,Dam,CURE STANDBY POSITION X,unit_time,,X,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE STANDBY POSITION X Judge Value_Dam,Dam,CURE STANDBY POSITION X,judgment,,X,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE STANDBY POSITION Z Collect Result_Dam,Dam,CURE STANDBY POSITION Z,collected,,Z,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_header
+CURE STANDBY POSITION Z Unit Time_Dam,Dam,CURE STANDBY POSITION Z,unit_time,,Z,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE STANDBY POSITION Z Judge Value_Dam,Dam,CURE STANDBY POSITION Z,judgment,,Z,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE STANDBY POSITION Θ Collect Result_Dam,Dam,CURE STANDBY POSITION Θ,collected,,Θ,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_header
+CURE STANDBY POSITION Θ Unit Time_Dam,Dam,CURE STANDBY POSITION Θ,unit_time,,Θ,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE STANDBY POSITION Θ Judge Value_Dam,Dam,CURE STANDBY POSITION Θ,judgment,,Θ,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE START POSITION X Collect Result_Dam,Dam,CURE START POSITION X,collected,,X,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_header
+CURE START POSITION X Unit Time_Dam,Dam,CURE START POSITION X,unit_time,,X,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE START POSITION X Judge Value_Dam,Dam,CURE START POSITION X,judgment,,X,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE START POSITION Z Collect Result_Dam,Dam,CURE START POSITION Z,collected,,Z,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_header
+CURE START POSITION Z Unit Time_Dam,Dam,CURE START POSITION Z,unit_time,,Z,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE START POSITION Z Judge Value_Dam,Dam,CURE START POSITION Z,judgment,,Z,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE START POSITION Θ Collect Result_Dam,Dam,CURE START POSITION Θ,collected,,Θ,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_header
+CURE START POSITION Θ Unit Time_Dam,Dam,CURE START POSITION Θ,unit_time,,Θ,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE START POSITION Θ Judge Value_Dam,Dam,CURE START POSITION Θ,judgment,,Θ,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED SPEED OF RESIN Collect Result_Dam,Dam,DISCHARGED SPEED OF RESIN,collected,,,레진 토출 속도,candidate,동일 제품·설비의 속도 분포와 단위 확인,workbook_annotation
+DISCHARGED SPEED OF RESIN Unit Time_Dam,Dam,DISCHARGED SPEED OF RESIN,unit_time,,,레진 토출 속도,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED SPEED OF RESIN Judge Value_Dam,Dam,DISCHARGED SPEED OF RESIN,judgment,,,레진 토출 속도,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Collect Result_Dam,Dam,DISCHARGED TIME OF RESIN(Stage1),collected,CID,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_annotation
+DISCHARGED TIME OF RESIN(Stage1) Unit Time_Dam,Dam,DISCHARGED TIME OF RESIN(Stage1),unit_time,CID,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Judge Value_Dam,Dam,DISCHARGED TIME OF RESIN(Stage1),judgment,CID,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Collect Result_Dam,Dam,DISCHARGED TIME OF RESIN(Stage2),collected,Seg,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_annotation
+DISCHARGED TIME OF RESIN(Stage2) Unit Time_Dam,Dam,DISCHARGED TIME OF RESIN(Stage2),unit_time,Seg,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Judge Value_Dam,Dam,DISCHARGED TIME OF RESIN(Stage2),judgment,Seg,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Collect Result_Dam,Dam,DISCHARGED TIME OF RESIN(Stage3),collected,Cluster,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_annotation
+DISCHARGED TIME OF RESIN(Stage3) Unit Time_Dam,Dam,DISCHARGED TIME OF RESIN(Stage3),unit_time,Cluster,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Judge Value_Dam,Dam,DISCHARGED TIME OF RESIN(Stage3),judgment,Cluster,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage1) Collect Result_Dam,Dam,Dispense Volume(Stage1),collected,CID,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_annotation
+Dispense Volume(Stage1) Unit Time_Dam,Dam,Dispense Volume(Stage1),unit_time,CID,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage1) Judge Value_Dam,Dam,Dispense Volume(Stage1),judgment,CID,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage2) Collect Result_Dam,Dam,Dispense Volume(Stage2),collected,Seg,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_annotation
+Dispense Volume(Stage2) Unit Time_Dam,Dam,Dispense Volume(Stage2),unit_time,Seg,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage2) Judge Value_Dam,Dam,Dispense Volume(Stage2),judgment,Seg,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage3) Collect Result_Dam,Dam,Dispense Volume(Stage3),collected,Cluster,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_annotation
+Dispense Volume(Stage3) Unit Time_Dam,Dam,Dispense Volume(Stage3),unit_time,Cluster,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage3) Judge Value_Dam,Dam,Dispense Volume(Stage3),judgment,Cluster,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage1) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage1),collected,CID,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage1) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage1),unit_time,CID,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage1) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage1),judgment,CID,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage2) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage2),collected,Seg,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage2) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage2),unit_time,Seg,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage2) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage2),judgment,Seg,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage3) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage3),collected,Cluster,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage3) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage3),unit_time,Cluster,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage3) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE X AXIS(Stage3),judgment,Cluster,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage1),collected,CID,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage1),unit_time,CID,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage1),judgment,CID,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage2),collected,Seg,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage2),unit_time,Seg,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage2),judgment,Seg,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage3),collected,Cluster,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage3),unit_time,Cluster,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE Y AXIS(Stage3),judgment,Cluster,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage1),collected,CID,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage1),unit_time,CID,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage1),judgment,CID,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage2),collected,Seg,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage2),unit_time,Seg,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage2),judgment,Seg,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Collect Result_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage3),collected,Cluster,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Unit Time_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage3),unit_time,Cluster,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Judge Value_Dam,Dam,HEAD NORMAL COORDINATE Z AXIS(Stage3),judgment,Cluster,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position X Collect Result_Dam,Dam,HEAD Standby Position X,collected,,X,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position X Unit Time_Dam,Dam,HEAD Standby Position X,unit_time,,X,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position X Judge Value_Dam,Dam,HEAD Standby Position X,judgment,,X,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position Y Collect Result_Dam,Dam,HEAD Standby Position Y,collected,,Y,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position Y Unit Time_Dam,Dam,HEAD Standby Position Y,unit_time,,Y,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position Y Judge Value_Dam,Dam,HEAD Standby Position Y,judgment,,Y,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position Z Collect Result_Dam,Dam,HEAD Standby Position Z,collected,,Z,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position Z Unit Time_Dam,Dam,HEAD Standby Position Z,unit_time,,Z,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position Z Judge Value_Dam,Dam,HEAD Standby Position Z,judgment,,Z,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position X Collect Result_Dam,Dam,Head Clean Position X,collected,,X,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position X Unit Time_Dam,Dam,Head Clean Position X,unit_time,,X,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position X Judge Value_Dam,Dam,Head Clean Position X,judgment,,X,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position Y Collect Result_Dam,Dam,Head Clean Position Y,collected,,Y,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position Y Unit Time_Dam,Dam,Head Clean Position Y,unit_time,,Y,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position Y Judge Value_Dam,Dam,Head Clean Position Y,judgment,,Y,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position Z Collect Result_Dam,Dam,Head Clean Position Z,collected,,Z,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position Z Unit Time_Dam,Dam,Head Clean Position Z,unit_time,,Z,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position Z Judge Value_Dam,Dam,Head Clean Position Z,judgment,,Z,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position X Collect Result_Dam,Dam,Head Purge Position X,collected,,X,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position X Unit Time_Dam,Dam,Head Purge Position X,unit_time,,X,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position X Judge Value_Dam,Dam,Head Purge Position X,judgment,,X,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position Y Collect Result_Dam,Dam,Head Purge Position Y,collected,,Y,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position Y Unit Time_Dam,Dam,Head Purge Position Y,unit_time,,Y,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position Y Judge Value_Dam,Dam,Head Purge Position Y,judgment,,Y,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position Z Collect Result_Dam,Dam,Head Purge Position Z,collected,,Z,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position Z Unit Time_Dam,Dam,Head Purge Position Z,unit_time,,Z,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position Z Judge Value_Dam,Dam,Head Purge Position Z,judgment,,Z,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Zero Position X Collect Result_Dam,Dam,Head Zero Position X,collected,,X,헤드 기준 위치 좌표,candidate,좌표 원점 및 보정 이력 확인,workbook_annotation
+Head Zero Position X Unit Time_Dam,Dam,Head Zero Position X,unit_time,,X,헤드 기준 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Zero Position X Judge Value_Dam,Dam,Head Zero Position X,judgment,,X,헤드 기준 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Zero Position Y Collect Result_Dam,Dam,Head Zero Position Y,collected,,Y,헤드 기준 위치 좌표,candidate,좌표 원점 및 보정 이력 확인,workbook_annotation
+Head Zero Position Y Unit Time_Dam,Dam,Head Zero Position Y,unit_time,,Y,헤드 기준 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Zero Position Y Judge Value_Dam,Dam,Head Zero Position Y,judgment,,Y,헤드 기준 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Zero Position Z Collect Result_Dam,Dam,Head Zero Position Z,collected,,Z,헤드 기준 위치 좌표,candidate,좌표 원점 및 보정 이력 확인,workbook_annotation
+Head Zero Position Z Unit Time_Dam,Dam,Head Zero Position Z,unit_time,,Z,헤드 기준 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Zero Position Z Judge Value_Dam,Dam,Head Zero Position Z,judgment,,Z,헤드 기준 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Machine Tact time Collect Result_Dam,Dam,Machine Tact time,collected,,,해당 공정의 소요시간 기록,candidate,실제 경과 시간 단위와 정지·재가동 기록 확인,workbook_annotation
+Machine Tact time Unit Time_Dam,Dam,Machine Tact time,unit_time,,,해당 공정의 소요시간 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Machine Tact time Judge Value_Dam,Dam,Machine Tact time,judgment,,,해당 공정의 소요시간 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+PalletID Collect Result_Dam,Dam,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_annotation
+PalletID Unit Time_Dam,Dam,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_header
+PalletID Judge Value_Dam,Dam,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_header
+Production Qty Collect Result_Dam,Dam,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Production Qty Unit Time_Dam,Dam,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Production Qty Judge Value_Dam,Dam,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Receip No Collect Result_Dam,Dam,Receip No,category,,,레시피 번호로 표기된 코드,candidate,코드북 확인 후 범주형 처리,workbook_header
+Receip No Unit Time_Dam,Dam,Receip No,unit_time,,,레시피 번호로 표기된 코드,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Receip No Judge Value_Dam,Dam,Receip No,judgment,,,레시피 번호로 표기된 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Circle1 Distance Speed Collect Result_Dam,Dam,Stage1 Circle1 Distance Speed,collected,CID,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage1 Circle1 Distance Speed Unit Time_Dam,Dam,Stage1 Circle1 Distance Speed,unit_time,CID,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Circle1 Distance Speed Judge Value_Dam,Dam,Stage1 Circle1 Distance Speed,judgment,CID,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Circle2 Distance Speed Collect Result_Dam,Dam,Stage1 Circle2 Distance Speed,collected,CID,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage1 Circle2 Distance Speed Unit Time_Dam,Dam,Stage1 Circle2 Distance Speed,unit_time,CID,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Circle2 Distance Speed Judge Value_Dam,Dam,Stage1 Circle2 Distance Speed,judgment,CID,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Circle3 Distance Speed Collect Result_Dam,Dam,Stage1 Circle3 Distance Speed,collected,CID,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage1 Circle3 Distance Speed Unit Time_Dam,Dam,Stage1 Circle3 Distance Speed,unit_time,CID,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Circle3 Distance Speed Judge Value_Dam,Dam,Stage1 Circle3 Distance Speed,judgment,CID,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Circle4 Distance Speed Collect Result_Dam,Dam,Stage1 Circle4 Distance Speed,collected,CID,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage1 Circle4 Distance Speed Unit Time_Dam,Dam,Stage1 Circle4 Distance Speed,unit_time,CID,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Circle4 Distance Speed Judge Value_Dam,Dam,Stage1 Circle4 Distance Speed,judgment,CID,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Line1 Distance Speed Collect Result_Dam,Dam,Stage1 Line1 Distance Speed,collected,CID,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage1 Line1 Distance Speed Unit Time_Dam,Dam,Stage1 Line1 Distance Speed,unit_time,CID,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Line1 Distance Speed Judge Value_Dam,Dam,Stage1 Line1 Distance Speed,judgment,CID,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Line2 Distance Speed Collect Result_Dam,Dam,Stage1 Line2 Distance Speed,collected,CID,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage1 Line2 Distance Speed Unit Time_Dam,Dam,Stage1 Line2 Distance Speed,unit_time,CID,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Line2 Distance Speed Judge Value_Dam,Dam,Stage1 Line2 Distance Speed,judgment,CID,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Line3 Distance Speed Collect Result_Dam,Dam,Stage1 Line3 Distance Speed,collected,CID,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage1 Line3 Distance Speed Unit Time_Dam,Dam,Stage1 Line3 Distance Speed,unit_time,CID,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Line3 Distance Speed Judge Value_Dam,Dam,Stage1 Line3 Distance Speed,judgment,CID,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage1 Line4 Distance Speed Collect Result_Dam,Dam,Stage1 Line4 Distance Speed,collected,CID,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage1 Line4 Distance Speed Unit Time_Dam,Dam,Stage1 Line4 Distance Speed,unit_time,CID,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage1 Line4 Distance Speed Judge Value_Dam,Dam,Stage1 Line4 Distance Speed,judgment,CID,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Circle1 Distance Speed Collect Result_Dam,Dam,Stage2 Circle1 Distance Speed,collected,Seg,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage2 Circle1 Distance Speed Unit Time_Dam,Dam,Stage2 Circle1 Distance Speed,unit_time,Seg,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Circle1 Distance Speed Judge Value_Dam,Dam,Stage2 Circle1 Distance Speed,judgment,Seg,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Circle2 Distance Speed Collect Result_Dam,Dam,Stage2 Circle2 Distance Speed,collected,Seg,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage2 Circle2 Distance Speed Unit Time_Dam,Dam,Stage2 Circle2 Distance Speed,unit_time,Seg,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Circle2 Distance Speed Judge Value_Dam,Dam,Stage2 Circle2 Distance Speed,judgment,Seg,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Circle3 Distance Speed Collect Result_Dam,Dam,Stage2 Circle3 Distance Speed,collected,Seg,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage2 Circle3 Distance Speed Unit Time_Dam,Dam,Stage2 Circle3 Distance Speed,unit_time,Seg,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Circle3 Distance Speed Judge Value_Dam,Dam,Stage2 Circle3 Distance Speed,judgment,Seg,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Circle4 Distance Speed Collect Result_Dam,Dam,Stage2 Circle4 Distance Speed,collected,Seg,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage2 Circle4 Distance Speed Unit Time_Dam,Dam,Stage2 Circle4 Distance Speed,unit_time,Seg,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Circle4 Distance Speed Judge Value_Dam,Dam,Stage2 Circle4 Distance Speed,judgment,Seg,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Line1 Distance Speed Collect Result_Dam,Dam,Stage2 Line1 Distance Speed,collected,Seg,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage2 Line1 Distance Speed Unit Time_Dam,Dam,Stage2 Line1 Distance Speed,unit_time,Seg,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Line1 Distance Speed Judge Value_Dam,Dam,Stage2 Line1 Distance Speed,judgment,Seg,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Line2 Distance Speed Collect Result_Dam,Dam,Stage2 Line2 Distance Speed,collected,Seg,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage2 Line2 Distance Speed Unit Time_Dam,Dam,Stage2 Line2 Distance Speed,unit_time,Seg,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Line2 Distance Speed Judge Value_Dam,Dam,Stage2 Line2 Distance Speed,judgment,Seg,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Line3 Distance Speed Collect Result_Dam,Dam,Stage2 Line3 Distance Speed,collected,Seg,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage2 Line3 Distance Speed Unit Time_Dam,Dam,Stage2 Line3 Distance Speed,unit_time,Seg,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Line3 Distance Speed Judge Value_Dam,Dam,Stage2 Line3 Distance Speed,judgment,Seg,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage2 Line4 Distance Speed Collect Result_Dam,Dam,Stage2 Line4 Distance Speed,collected,Seg,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage2 Line4 Distance Speed Unit Time_Dam,Dam,Stage2 Line4 Distance Speed,unit_time,Seg,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage2 Line4 Distance Speed Judge Value_Dam,Dam,Stage2 Line4 Distance Speed,judgment,Seg,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Circle1 Distance Speed Collect Result_Dam,Dam,Stage3 Circle1 Distance Speed,collected,Cluster,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage3 Circle1 Distance Speed Unit Time_Dam,Dam,Stage3 Circle1 Distance Speed,unit_time,Cluster,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Circle1 Distance Speed Judge Value_Dam,Dam,Stage3 Circle1 Distance Speed,judgment,Cluster,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Circle2 Distance Speed Collect Result_Dam,Dam,Stage3 Circle2 Distance Speed,collected,Cluster,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage3 Circle2 Distance Speed Unit Time_Dam,Dam,Stage3 Circle2 Distance Speed,unit_time,Cluster,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Circle2 Distance Speed Judge Value_Dam,Dam,Stage3 Circle2 Distance Speed,judgment,Cluster,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Circle3 Distance Speed Collect Result_Dam,Dam,Stage3 Circle3 Distance Speed,collected,Cluster,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage3 Circle3 Distance Speed Unit Time_Dam,Dam,Stage3 Circle3 Distance Speed,unit_time,Cluster,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Circle3 Distance Speed Judge Value_Dam,Dam,Stage3 Circle3 Distance Speed,judgment,Cluster,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Circle4 Distance Speed Collect Result_Dam,Dam,Stage3 Circle4 Distance Speed,collected,Cluster,,원호 구간의 R 계열 설정 항목,candidate,구간 번호와 R 항목의 의미·단위 확인,workbook_annotation
+Stage3 Circle4 Distance Speed Unit Time_Dam,Dam,Stage3 Circle4 Distance Speed,unit_time,Cluster,,원호 구간의 R 계열 설정 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Circle4 Distance Speed Judge Value_Dam,Dam,Stage3 Circle4 Distance Speed,judgment,Cluster,,원호 구간의 R 계열 설정 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Line1 Distance Speed Collect Result_Dam,Dam,Stage3 Line1 Distance Speed,collected,Cluster,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage3 Line1 Distance Speed Unit Time_Dam,Dam,Stage3 Line1 Distance Speed,unit_time,Cluster,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Line1 Distance Speed Judge Value_Dam,Dam,Stage3 Line1 Distance Speed,judgment,Cluster,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Line2 Distance Speed Collect Result_Dam,Dam,Stage3 Line2 Distance Speed,collected,Cluster,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage3 Line2 Distance Speed Unit Time_Dam,Dam,Stage3 Line2 Distance Speed,unit_time,Cluster,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Line2 Distance Speed Judge Value_Dam,Dam,Stage3 Line2 Distance Speed,judgment,Cluster,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Line3 Distance Speed Collect Result_Dam,Dam,Stage3 Line3 Distance Speed,collected,Cluster,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage3 Line3 Distance Speed Unit Time_Dam,Dam,Stage3 Line3 Distance Speed,unit_time,Cluster,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Line3 Distance Speed Judge Value_Dam,Dam,Stage3 Line3 Distance Speed,judgment,Cluster,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Stage3 Line4 Distance Speed Collect Result_Dam,Dam,Stage3 Line4 Distance Speed,collected,Cluster,,직선 구간의 레진 토출 속도 항목,candidate,동일 구간 번호와 레시피 내 속도 확인,workbook_annotation
+Stage3 Line4 Distance Speed Unit Time_Dam,Dam,Stage3 Line4 Distance Speed,unit_time,Cluster,,직선 구간의 레진 토출 속도 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Stage3 Line4 Distance Speed Judge Value_Dam,Dam,Stage3 Line4 Distance Speed,judgment,Cluster,,직선 구간의 레진 토출 속도 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+THICKNESS 1 Collect Result_Dam,Dam,THICKNESS 1,collected,,,두께로 표기된 계측 항목,candidate,측정 위치와 0의 의미·단위 확인,workbook_header
+THICKNESS 1 Unit Time_Dam,Dam,THICKNESS 1,unit_time,,,두께로 표기된 계측 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+THICKNESS 1 Judge Value_Dam,Dam,THICKNESS 1,judgment,,,두께로 표기된 계측 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+THICKNESS 2 Collect Result_Dam,Dam,THICKNESS 2,collected,,,두께로 표기된 계측 항목,candidate,측정 위치와 0의 의미·단위 확인,workbook_header
+THICKNESS 2 Unit Time_Dam,Dam,THICKNESS 2,unit_time,,,두께로 표기된 계측 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+THICKNESS 2 Judge Value_Dam,Dam,THICKNESS 2,judgment,,,두께로 표기된 계측 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+THICKNESS 3 Collect Result_Dam,Dam,THICKNESS 3,collected,,,두께로 표기된 계측 항목,candidate,측정 위치와 0의 의미·단위 확인,workbook_header
+THICKNESS 3 Unit Time_Dam,Dam,THICKNESS 3,unit_time,,,두께로 표기된 계측 항목,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+THICKNESS 3 Judge Value_Dam,Dam,THICKNESS 3,judgment,,,두께로 표기된 계측 항목,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+WorkMode Collect Result_Dam,Dam,WorkMode,category,,,설비 작업 모드 코드,candidate,모드별 허용 범위와 코드북 확인,workbook_header
+WorkMode Unit Time_Dam,Dam,WorkMode,unit_time,,,설비 작업 모드 코드,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+WorkMode Judge Value_Dam,Dam,WorkMode,judgment,,,설비 작업 모드 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Wip Line_AutoClave,AutoClave,Wip Line,category,,,생산 라인 코드,candidate,라인별 설비·레시피 구성과 불량 표본 수 확인,workbook_header
+Process Desc._AutoClave,AutoClave,Process Desc.,category,,,공정 단계 이름,candidate,열의 단계 접미사와 값의 일치 여부 확인,workbook_header
+Equipment_AutoClave,AutoClave,Equipment,category,,,공정 설비 코드,candidate,설비 교체와 모델·라인 조합 확인,workbook_header
+Model.Suffix_AutoClave,AutoClave,Model.Suffix,category,,,제품 모델·사양 코드,candidate,사양별 기준 범위와 신규 코드 확인,workbook_header
+Workorder_AutoClave,AutoClave,Workorder,traceability,,,생산 작업지시 식별자,audit_only,동일 작업지시가 학습·평가에 걸치는지 확인,workbook_header
+Insp. Seq No._AutoClave,AutoClave,Insp. Seq No.,traceability,,,검사 순번,audit_only,제품 ID 또는 절대시각과의 관계 확인,workbook_header
+Insp Judge Code_AutoClave,AutoClave,Insp Judge Code,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+1st Pressure Collect Result_AutoClave,AutoClave,1st Pressure,collected,,,Autoclave 단계별 압력 기록,candidate,1·2·3단계를 구분하고 압력·시간 단위를 확인,workbook_header
+1st Pressure 1st Pressure Unit Time_AutoClave,AutoClave,1st Pressure 1st Pressure,unit_time,,,Autoclave 단계별 압력 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+1st Pressure Judge Value_AutoClave,AutoClave,1st Pressure,judgment,,,Autoclave 단계별 압력 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+2nd Pressure Collect Result_AutoClave,AutoClave,2nd Pressure,collected,,,Autoclave 단계별 압력 기록,candidate,1·2·3단계를 구분하고 압력·시간 단위를 확인,workbook_header
+2nd Pressure Unit Time_AutoClave,AutoClave,2nd Pressure,unit_time,,,Autoclave 단계별 압력 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+2nd Pressure Judge Value_AutoClave,AutoClave,2nd Pressure,judgment,,,Autoclave 단계별 압력 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+3rd Pressure Collect Result_AutoClave,AutoClave,3rd Pressure,collected,,,Autoclave 단계별 압력 기록,candidate,1·2·3단계를 구분하고 압력·시간 단위를 확인,workbook_header
+3rd Pressure Unit Time_AutoClave,AutoClave,3rd Pressure,unit_time,,,Autoclave 단계별 압력 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+3rd Pressure Judge Value_AutoClave,AutoClave,3rd Pressure,judgment,,,Autoclave 단계별 압력 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Chamber Temp. Collect Result_AutoClave,AutoClave,Chamber Temp.,collected,,,Autoclave 챔버 온도 기록,candidate,온도 단위와 레시피별 기준 범위 확인,workbook_header
+Chamber Temp. Unit Time_AutoClave,AutoClave,Chamber Temp.,unit_time,,,Autoclave 챔버 온도 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Chamber Temp. Judge Value_AutoClave,AutoClave,Chamber Temp.,judgment,,,Autoclave 챔버 온도 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+GMES_ORIGIN_INSP_JUDGE_CODE Collect Result_AutoClave,AutoClave,GMES_ORIGIN_INSP_JUDGE_CODE,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+GMES_ORIGIN_INSP_JUDGE_CODE Unit Time_AutoClave,AutoClave,GMES_ORIGIN_INSP_JUDGE_CODE,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+GMES_ORIGIN_INSP_JUDGE_CODE Judge Value_AutoClave,AutoClave,GMES_ORIGIN_INSP_JUDGE_CODE,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Wip Line_Fill1,Fill1,Wip Line,category,,,생산 라인 코드,candidate,라인별 설비·레시피 구성과 불량 표본 수 확인,workbook_header
+Process Desc._Fill1,Fill1,Process Desc.,category,,,공정 단계 이름,candidate,열의 단계 접미사와 값의 일치 여부 확인,workbook_header
+Equipment_Fill1,Fill1,Equipment,category,,,공정 설비 코드,candidate,설비 교체와 모델·라인 조합 확인,workbook_header
+Model.Suffix_Fill1,Fill1,Model.Suffix,category,,,제품 모델·사양 코드,candidate,사양별 기준 범위와 신규 코드 확인,workbook_header
+Workorder_Fill1,Fill1,Workorder,traceability,,,생산 작업지시 식별자,audit_only,동일 작업지시가 학습·평가에 걸치는지 확인,workbook_header
+Insp. Seq No._Fill1,Fill1,Insp. Seq No.,traceability,,,검사 순번,audit_only,제품 ID 또는 절대시각과의 관계 확인,workbook_header
+Insp Judge Code_Fill1,Fill1,Insp Judge Code,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED SPEED OF RESIN Collect Result_Fill1,Fill1,DISCHARGED SPEED OF RESIN,collected,,,레진 토출 속도,candidate,동일 제품·설비의 속도 분포와 단위 확인,workbook_annotation
+DISCHARGED SPEED OF RESIN Unit Time_Fill1,Fill1,DISCHARGED SPEED OF RESIN,unit_time,,,레진 토출 속도,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED SPEED OF RESIN Judge Value_Fill1,Fill1,DISCHARGED SPEED OF RESIN,judgment,,,레진 토출 속도,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Collect Result_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage1),collected,CID,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_annotation
+DISCHARGED TIME OF RESIN(Stage1) Unit Time_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage1),unit_time,CID,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Judge Value_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage1),judgment,CID,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Collect Result_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage2),collected,Seg,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_annotation
+DISCHARGED TIME OF RESIN(Stage2) Unit Time_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage2),unit_time,Seg,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Judge Value_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage2),judgment,Seg,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Collect Result_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage3),collected,Cluster,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_annotation
+DISCHARGED TIME OF RESIN(Stage3) Unit Time_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage3),unit_time,Cluster,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Judge Value_Fill1,Fill1,DISCHARGED TIME OF RESIN(Stage3),judgment,Cluster,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage1) Collect Result_Fill1,Fill1,Dispense Volume(Stage1),collected,CID,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_annotation
+Dispense Volume(Stage1) Unit Time_Fill1,Fill1,Dispense Volume(Stage1),unit_time,CID,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage1) Judge Value_Fill1,Fill1,Dispense Volume(Stage1),judgment,CID,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage2) Collect Result_Fill1,Fill1,Dispense Volume(Stage2),collected,Seg,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_annotation
+Dispense Volume(Stage2) Unit Time_Fill1,Fill1,Dispense Volume(Stage2),unit_time,Seg,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage2) Judge Value_Fill1,Fill1,Dispense Volume(Stage2),judgment,Seg,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage3) Collect Result_Fill1,Fill1,Dispense Volume(Stage3),collected,Cluster,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_annotation
+Dispense Volume(Stage3) Unit Time_Fill1,Fill1,Dispense Volume(Stage3),unit_time,Cluster,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage3) Judge Value_Fill1,Fill1,Dispense Volume(Stage3),judgment,Cluster,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage1) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage1),collected,CID,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage1) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage1),unit_time,CID,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage1) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage1),judgment,CID,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage2) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage2),collected,Seg,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage2) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage2),unit_time,Seg,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage2) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage2),judgment,Seg,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage3) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage3),collected,Cluster,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage3) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage3),unit_time,Cluster,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage3) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE X AXIS(Stage3),judgment,Cluster,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage1),collected,CID,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage1),unit_time,CID,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage1),judgment,CID,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage2),collected,Seg,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage2),unit_time,Seg,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage2),judgment,Seg,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage3),collected,Cluster,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage3),unit_time,Cluster,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE Y AXIS(Stage3),judgment,Cluster,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage1),collected,CID,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage1),unit_time,CID,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage1),judgment,CID,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage2),collected,Seg,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage2),unit_time,Seg,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage2),judgment,Seg,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Collect Result_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage3),collected,Cluster,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Unit Time_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage3),unit_time,Cluster,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Judge Value_Fill1,Fill1,HEAD NORMAL COORDINATE Z AXIS(Stage3),judgment,Cluster,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position X Collect Result_Fill1,Fill1,HEAD Standby Position X,collected,,X,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position X Unit Time_Fill1,Fill1,HEAD Standby Position X,unit_time,,X,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position X Judge Value_Fill1,Fill1,HEAD Standby Position X,judgment,,X,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position Y Collect Result_Fill1,Fill1,HEAD Standby Position Y,collected,,Y,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position Y Unit Time_Fill1,Fill1,HEAD Standby Position Y,unit_time,,Y,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position Y Judge Value_Fill1,Fill1,HEAD Standby Position Y,judgment,,Y,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position Z Collect Result_Fill1,Fill1,HEAD Standby Position Z,collected,,Z,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position Z Unit Time_Fill1,Fill1,HEAD Standby Position Z,unit_time,,Z,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position Z Judge Value_Fill1,Fill1,HEAD Standby Position Z,judgment,,Z,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position X Collect Result_Fill1,Fill1,Head Clean Position X,collected,,X,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position X Unit Time_Fill1,Fill1,Head Clean Position X,unit_time,,X,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position X Judge Value_Fill1,Fill1,Head Clean Position X,judgment,,X,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position Y Collect Result_Fill1,Fill1,Head Clean Position Y,collected,,Y,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position Y Unit Time_Fill1,Fill1,Head Clean Position Y,unit_time,,Y,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position Y Judge Value_Fill1,Fill1,Head Clean Position Y,judgment,,Y,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position Z Collect Result_Fill1,Fill1,Head Clean Position Z,collected,,Z,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position Z Unit Time_Fill1,Fill1,Head Clean Position Z,unit_time,,Z,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position Z Judge Value_Fill1,Fill1,Head Clean Position Z,judgment,,Z,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position X Collect Result_Fill1,Fill1,Head Purge Position X,collected,,X,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position X Unit Time_Fill1,Fill1,Head Purge Position X,unit_time,,X,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position X Judge Value_Fill1,Fill1,Head Purge Position X,judgment,,X,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position Y Collect Result_Fill1,Fill1,Head Purge Position Y,collected,,Y,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position Y Unit Time_Fill1,Fill1,Head Purge Position Y,unit_time,,Y,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position Y Judge Value_Fill1,Fill1,Head Purge Position Y,judgment,,Y,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position Z Collect Result_Fill1,Fill1,Head Purge Position Z,collected,,Z,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position Z Unit Time_Fill1,Fill1,Head Purge Position Z,unit_time,,Z,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position Z Judge Value_Fill1,Fill1,Head Purge Position Z,judgment,,Z,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Machine Tact time Collect Result_Fill1,Fill1,Machine Tact time,collected,,,해당 공정의 소요시간 기록,candidate,실제 경과 시간 단위와 정지·재가동 기록 확인,workbook_annotation
+Machine Tact time Unit Time_Fill1,Fill1,Machine Tact time,unit_time,,,해당 공정의 소요시간 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Machine Tact time Judge Value_Fill1,Fill1,Machine Tact time,judgment,,,해당 공정의 소요시간 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+PalletID Collect Result_Fill1,Fill1,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_annotation
+PalletID Unit Time_Fill1,Fill1,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_header
+PalletID Judge Value_Fill1,Fill1,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_header
+Production Qty Collect Result_Fill1,Fill1,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Production Qty Unit Time_Fill1,Fill1,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Production Qty Judge Value_Fill1,Fill1,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Receip No Collect Result_Fill1,Fill1,Receip No,category,,,레시피 번호로 표기된 코드,candidate,코드북 확인 후 범주형 처리,workbook_header
+Receip No Unit Time_Fill1,Fill1,Receip No,unit_time,,,레시피 번호로 표기된 코드,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Receip No Judge Value_Fill1,Fill1,Receip No,judgment,,,레시피 번호로 표기된 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+WorkMode Collect Result_Fill1,Fill1,WorkMode,category,,,설비 작업 모드 코드,candidate,모드별 허용 범위와 코드북 확인,workbook_header
+WorkMode Unit Time_Fill1,Fill1,WorkMode,unit_time,,,설비 작업 모드 코드,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+WorkMode Judge Value_Fill1,Fill1,WorkMode,judgment,,,설비 작업 모드 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Wip Line_Fill2,Fill2,Wip Line,category,,,생산 라인 코드,candidate,라인별 설비·레시피 구성과 불량 표본 수 확인,workbook_header
+Process Desc._Fill2,Fill2,Process Desc.,category,,,공정 단계 이름,candidate,열의 단계 접미사와 값의 일치 여부 확인,workbook_header
+Equipment_Fill2,Fill2,Equipment,category,,,공정 설비 코드,candidate,설비 교체와 모델·라인 조합 확인,workbook_header
+Model.Suffix_Fill2,Fill2,Model.Suffix,category,,,제품 모델·사양 코드,candidate,사양별 기준 범위와 신규 코드 확인,workbook_header
+Workorder_Fill2,Fill2,Workorder,traceability,,,생산 작업지시 식별자,audit_only,동일 작업지시가 학습·평가에 걸치는지 확인,workbook_header
+Insp. Seq No._Fill2,Fill2,Insp. Seq No.,traceability,,,검사 순번,audit_only,제품 ID 또는 절대시각과의 관계 확인,workbook_header
+Insp Judge Code_Fill2,Fill2,Insp Judge Code,judgment,,,공정 검사 결과 또는 판정 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE END POSITION X Collect Result_Fill2,Fill2,CURE END POSITION X,collected,,X,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_annotation
+CURE END POSITION X Unit Time_Fill2,Fill2,CURE END POSITION X,unit_time,,X,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE END POSITION X Judge Value_Fill2,Fill2,CURE END POSITION X,judgment,,X,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE END POSITION Z Collect Result_Fill2,Fill2,CURE END POSITION Z,collected,,Z,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_annotation
+CURE END POSITION Z Unit Time_Fill2,Fill2,CURE END POSITION Z,unit_time,,Z,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE END POSITION Z Judge Value_Fill2,Fill2,CURE END POSITION Z,judgment,,Z,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE END POSITION Θ Collect Result_Fill2,Fill2,CURE END POSITION Θ,collected,,Θ,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_annotation
+CURE END POSITION Θ Unit Time_Fill2,Fill2,CURE END POSITION Θ,unit_time,,Θ,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE END POSITION Θ Judge Value_Fill2,Fill2,CURE END POSITION Θ,judgment,,Θ,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE SPEED Collect Result_Fill2,Fill2,CURE SPEED,collected,,,경화 이동 속도,candidate,경화 레시피와 단위를 확인,workbook_annotation
+CURE SPEED Unit Time_Fill2,Fill2,CURE SPEED,unit_time,,,경화 이동 속도,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE SPEED Judge Value_Fill2,Fill2,CURE SPEED,judgment,,,경화 이동 속도,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE STANDBY POSITION X Collect Result_Fill2,Fill2,CURE STANDBY POSITION X,collected,,X,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+CURE STANDBY POSITION X Unit Time_Fill2,Fill2,CURE STANDBY POSITION X,unit_time,,X,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE STANDBY POSITION X Judge Value_Fill2,Fill2,CURE STANDBY POSITION X,judgment,,X,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE STANDBY POSITION Z Collect Result_Fill2,Fill2,CURE STANDBY POSITION Z,collected,,Z,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+CURE STANDBY POSITION Z Unit Time_Fill2,Fill2,CURE STANDBY POSITION Z,unit_time,,Z,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE STANDBY POSITION Z Judge Value_Fill2,Fill2,CURE STANDBY POSITION Z,judgment,,Z,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE STANDBY POSITION Θ Collect Result_Fill2,Fill2,CURE STANDBY POSITION Θ,collected,,Θ,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+CURE STANDBY POSITION Θ Unit Time_Fill2,Fill2,CURE STANDBY POSITION Θ,unit_time,,Θ,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE STANDBY POSITION Θ Judge Value_Fill2,Fill2,CURE STANDBY POSITION Θ,judgment,,Θ,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE START POSITION X Collect Result_Fill2,Fill2,CURE START POSITION X,collected,,X,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_annotation
+CURE START POSITION X Unit Time_Fill2,Fill2,CURE START POSITION X,unit_time,,X,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE START POSITION X Judge Value_Fill2,Fill2,CURE START POSITION X,judgment,,X,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE START POSITION Z Collect Result_Fill2,Fill2,CURE START POSITION Z,collected,,Z,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_annotation
+CURE START POSITION Z Unit Time_Fill2,Fill2,CURE START POSITION Z,unit_time,,Z,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE START POSITION Z Judge Value_Fill2,Fill2,CURE START POSITION Z,judgment,,Z,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+CURE START POSITION Θ Collect Result_Fill2,Fill2,CURE START POSITION Θ,collected,,Θ,경화 단계의 시작·종료·대기 위치 좌표,candidate,"위치 종류, X/Z/회전축, 좌표 원점을 맞춰 비교",workbook_annotation
+CURE START POSITION Θ Unit Time_Fill2,Fill2,CURE START POSITION Θ,unit_time,,Θ,경화 단계의 시작·종료·대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+CURE START POSITION Θ Judge Value_Fill2,Fill2,CURE START POSITION Θ,judgment,,Θ,경화 단계의 시작·종료·대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED SPEED OF RESIN Collect Result_Fill2,Fill2,DISCHARGED SPEED OF RESIN,collected,,,레진 토출 속도,candidate,동일 제품·설비의 속도 분포와 단위 확인,workbook_header
+DISCHARGED SPEED OF RESIN Unit Time_Fill2,Fill2,DISCHARGED SPEED OF RESIN,unit_time,,,레진 토출 속도,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED SPEED OF RESIN Judge Value_Fill2,Fill2,DISCHARGED SPEED OF RESIN,judgment,,,레진 토출 속도,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Collect Result_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage1),collected,CID,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Unit Time_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage1),unit_time,CID,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage1) Judge Value_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage1),judgment,CID,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Collect Result_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage2),collected,Seg,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Unit Time_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage2),unit_time,Seg,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage2) Judge Value_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage2),judgment,Seg,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Collect Result_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage3),collected,Cluster,,해당 제품 구간의 레진 토출 시간,candidate,토출량과 같은 구간인지 확인하고 0과 미기록을 구분,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Unit Time_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage3),unit_time,Cluster,,해당 제품 구간의 레진 토출 시간,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+DISCHARGED TIME OF RESIN(Stage3) Judge Value_Fill2,Fill2,DISCHARGED TIME OF RESIN(Stage3),judgment,Cluster,,해당 제품 구간의 레진 토출 시간,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage1) Collect Result_Fill2,Fill2,Dispense Volume(Stage1),collected,CID,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_header
+Dispense Volume(Stage1) Unit Time_Fill2,Fill2,Dispense Volume(Stage1),unit_time,CID,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage1) Judge Value_Fill2,Fill2,Dispense Volume(Stage1),judgment,CID,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage2) Collect Result_Fill2,Fill2,Dispense Volume(Stage2),collected,Seg,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_header
+Dispense Volume(Stage2) Unit Time_Fill2,Fill2,Dispense Volume(Stage2),unit_time,Seg,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage2) Judge Value_Fill2,Fill2,Dispense Volume(Stage2),judgment,Seg,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Dispense Volume(Stage3) Collect Result_Fill2,Fill2,Dispense Volume(Stage3),collected,Cluster,,해당 제품 구간의 레진 토출량,candidate,구간·레시피·단위를 맞춰 비교,workbook_header
+Dispense Volume(Stage3) Unit Time_Fill2,Fill2,Dispense Volume(Stage3),unit_time,Cluster,,해당 제품 구간의 레진 토출량,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Dispense Volume(Stage3) Judge Value_Fill2,Fill2,Dispense Volume(Stage3),judgment,Cluster,,해당 제품 구간의 레진 토출량,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage1) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage1),collected,CID,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage1) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage1),unit_time,CID,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage1) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage1),judgment,CID,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage2) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage2),collected,Seg,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage2) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage2),unit_time,Seg,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage2) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage2),judgment,Seg,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage3) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage3),collected,Cluster,X,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE X AXIS(Stage3) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage3),unit_time,Cluster,X,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE X AXIS(Stage3) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE X AXIS(Stage3),judgment,Cluster,X,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage1),collected,CID,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage1),unit_time,CID,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage1) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage1),judgment,CID,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage2),collected,Seg,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage2),unit_time,Seg,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage2) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage2),judgment,Seg,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage3),collected,Cluster,Y,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage3),unit_time,Cluster,Y,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Y AXIS(Stage3) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE Y AXIS(Stage3),judgment,Cluster,Y,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage1),collected,CID,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage1),unit_time,CID,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage1) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage1),judgment,CID,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage2),collected,Seg,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage2),unit_time,Seg,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage2) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage2),judgment,Seg,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Collect Result_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage3),collected,Cluster,Z,해당 제품 구간의 도포 좌표,candidate,축 방향·원점·레시피를 맞춰 비교,workbook_annotation
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Unit Time_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage3),unit_time,Cluster,Z,해당 제품 구간의 도포 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD NORMAL COORDINATE Z AXIS(Stage3) Judge Value_Fill2,Fill2,HEAD NORMAL COORDINATE Z AXIS(Stage3),judgment,Cluster,Z,해당 제품 구간의 도포 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position X Collect Result_Fill2,Fill2,HEAD Standby Position X,collected,,X,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position X Unit Time_Fill2,Fill2,HEAD Standby Position X,unit_time,,X,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position X Judge Value_Fill2,Fill2,HEAD Standby Position X,judgment,,X,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position Y Collect Result_Fill2,Fill2,HEAD Standby Position Y,collected,,Y,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position Y Unit Time_Fill2,Fill2,HEAD Standby Position Y,unit_time,,Y,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position Y Judge Value_Fill2,Fill2,HEAD Standby Position Y,judgment,,Y,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+HEAD Standby Position Z Collect Result_Fill2,Fill2,HEAD Standby Position Z,collected,,Z,작업 대기 위치 좌표,candidate,대기 위치와 실제 도포 경로를 구분,workbook_annotation
+HEAD Standby Position Z Unit Time_Fill2,Fill2,HEAD Standby Position Z,unit_time,,Z,작업 대기 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+HEAD Standby Position Z Judge Value_Fill2,Fill2,HEAD Standby Position Z,judgment,,Z,작업 대기 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position X Collect Result_Fill2,Fill2,Head Clean Position X,collected,,X,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position X Unit Time_Fill2,Fill2,Head Clean Position X,unit_time,,X,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position X Judge Value_Fill2,Fill2,Head Clean Position X,judgment,,X,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position Y Collect Result_Fill2,Fill2,Head Clean Position Y,collected,,Y,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position Y Unit Time_Fill2,Fill2,Head Clean Position Y,unit_time,,Y,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position Y Judge Value_Fill2,Fill2,Head Clean Position Y,judgment,,Y,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Clean Position Z Collect Result_Fill2,Fill2,Head Clean Position Z,collected,,Z,노즐 세척 위치 좌표,candidate,동일 노즐·설비에서 세척 위치 범위 확인,workbook_annotation
+Head Clean Position Z Unit Time_Fill2,Fill2,Head Clean Position Z,unit_time,,Z,노즐 세척 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Clean Position Z Judge Value_Fill2,Fill2,Head Clean Position Z,judgment,,Z,노즐 세척 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position X Collect Result_Fill2,Fill2,Head Purge Position X,collected,,X,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position X Unit Time_Fill2,Fill2,Head Purge Position X,unit_time,,X,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position X Judge Value_Fill2,Fill2,Head Purge Position X,judgment,,X,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position Y Collect Result_Fill2,Fill2,Head Purge Position Y,collected,,Y,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position Y Unit Time_Fill2,Fill2,Head Purge Position Y,unit_time,,Y,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position Y Judge Value_Fill2,Fill2,Head Purge Position Y,judgment,,Y,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Head Purge Position Z Collect Result_Fill2,Fill2,Head Purge Position Z,collected,,Z,레진 배출 위치 좌표,candidate,도포 위치와 purge 위치의 좌표계를 확인,workbook_annotation
+Head Purge Position Z Unit Time_Fill2,Fill2,Head Purge Position Z,unit_time,,Z,레진 배출 위치 좌표,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Head Purge Position Z Judge Value_Fill2,Fill2,Head Purge Position Z,judgment,,Z,레진 배출 위치 좌표,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+Machine Tact time Collect Result_Fill2,Fill2,Machine Tact time,collected,,,해당 공정의 소요시간 기록,candidate,실제 경과 시간 단위와 정지·재가동 기록 확인,workbook_annotation
+Machine Tact time Unit Time_Fill2,Fill2,Machine Tact time,unit_time,,,해당 공정의 소요시간 기록,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Machine Tact time Judge Value_Fill2,Fill2,Machine Tact time,judgment,,,해당 공정의 소요시간 기록,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+PalletID Collect Result_Fill2,Fill2,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_annotation
+PalletID Unit Time_Fill2,Fill2,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_header
+PalletID Judge Value_Fill2,Fill2,PalletID,traceability,,,운반 팔레트 식별자,audit_only,팔레트 재사용 주기 확인. 제품 식별자로 단독 사용 금지,workbook_header
+Production Qty Collect Result_Fill2,Fill2,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Production Qty Unit Time_Fill2,Fill2,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Production Qty Judge Value_Fill2,Fill2,Production Qty,traceability,,,생산 수량 기록,audit_only,누적·제품 단위와 관측 시점 확인,workbook_header
+Receip No Collect Result_Fill2,Fill2,Receip No,category,,,레시피 번호로 표기된 코드,candidate,코드북 확인 후 범주형 처리,workbook_header
+Receip No Unit Time_Fill2,Fill2,Receip No,unit_time,,,레시피 번호로 표기된 코드,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+Receip No Judge Value_Fill2,Fill2,Receip No,judgment,,,레시피 번호로 표기된 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+WorkMode Collect Result_Fill2,Fill2,WorkMode,category,,,설비 작업 모드 코드,candidate,모드별 허용 범위와 코드북 확인,workbook_header
+WorkMode Unit Time_Fill2,Fill2,WorkMode,unit_time,,,설비 작업 모드 코드,audit_only,측정 항목에 딸린 시간 기록의 단위·의미 확인. 시각 결합 키는 별도 확인,workbook_header
+WorkMode Judge Value_Fill2,Fill2,WorkMode,judgment,,,설비 작업 모드 코드,exclude,판정 발생 시각과 목표 레이블 중복 여부를 확인,workbook_header
+target,공통,target,target,,,제품 이상 레이블,exclude,"장비 명세, 수집 시점, 원천 단위를 확인",public_header
