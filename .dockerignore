@@ -1,0 +1,17 @@
+*
+!requirements.txt
+!*.py
+!pipeline/
+!pipeline/*.py
+!pipeline/requirements.txt
+!pipeline/schema.sql
+!docs/
+!docs/column_dictionary.csv
+!warehouse/
+!warehouse/**/*.sql
+!warehouse/*.yml
+!dags/
+!dags/*.py
+**/__pycache__/
+warehouse/target/
+warehouse/logs/

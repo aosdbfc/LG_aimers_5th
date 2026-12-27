@@ -1,0 +1,6 @@
+-r ../requirements.txt
+pyarrow>=15,<26
+psycopg[binary]>=3.2,<4
+minio>=7.2,<8
+dbt-core==1.9.8
+dbt-postgres==1.9.0

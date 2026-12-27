@@ -1,0 +1,7 @@
+name: manufacturing
+version: "1.0"
+config-version: 2
+profile: manufacturing
+models:
+  manufacturing:
+    +materialized: view
