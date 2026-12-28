@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공정 품질 분석 · LG Aimers 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#142e32;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{width:min(1040px,92%);margin:4vh auto}header{display:flex;justify-content:space-between;border-bottom:1px solid #aac0ba;padding:10px 0;font:600 13px monospace;letter-spacing:1px;color:#306a62}
+h1{font-size:clamp(30px,5vw,46px);margin:36px 0 0;letter-spacing:-.05em}p{margin:4px 0 22px;color:#516567}
+form,article{padding:22px;background:white;border:1px solid #d2dedb;border-radius:14px;margin:16px 0}
+textarea{font:inherit;border:0;resize:vertical;width:100%;min-height:80px;color:inherit}button{cursor:pointer;border:1px solid #ccd9d5;background:white;color:#15524d;padding:9px 14px;border-radius:8px;font:inherit;font-size:14px}
+button:hover{background:#e7f1ec}button:disabled{opacity:.6}#ask{background:#075d53;color:white}nav{display:flex;flex-wrap:wrap;gap:8px}#ask{margin-left:auto}
+summary{cursor:pointer;padding:10px 0;font-weight:600}pre,.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap;width:100%}th,td{border-bottom:1px solid #dee6e3;padding:10px;text-align:right}th{background:#eef4f0}article{overflow-wrap:anywhere}h2{font-size:18px}small,a{color:#287067}#status{margin-top:22px}
+</style>
+<main><header><span>LG AIMERS / 05</span><span>QWEN · QUALITY</span></header>
+<h1>공정 품질 분석</h1><p>공정 문서와 공개된 학습 데이터를 조회합니다. 설비·라인·사양의 기준 공정은 Dam입니다.</p>
+<form><textarea required maxlength="500" id="q" aria-label="분석 질문">검사 100건 이상인 Dam 설비 중 불량률이 가장 높은 설비의 정상과 불량 측정값 차이를 비교해 줘.</textarea>
+<nav><button id="search" type="button">문서 검색만</button><button id="ask">분석하기 ↗</button></nav></form>
+<nav id="examples"></nav><div role="status" id="status"></div><div id="out"></div></main>
+<script>
+const $=s=>document.querySelector(s);
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text??'';parent.append(e);return e}
+for(const [label,q] of [['설비별 불량률','Dam 설비별 불량률 상위 5개를 보여줘.'],['결측률','Fill1에서 결측률이 가장 높은 열 5개는?'],['공정 사전','Dam Stage1 토출량은 어떤 값이야?'],['수기 데이터','수기 측정 시각과 입력 시각을 왜 나눠야 해?']]){
+add($('#examples'),'button',label).onclick=()=>{$('#q').value=q;$('#q').focus()}}
+async function run(path){
+const out=$('#out');out.replaceChildren();$('#status').textContent='조회 중…';document.querySelectorAll('button').forEach(b=>b.disabled=true);
+try{
+const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('#q').value.trim()})});
+const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'질문을 확인하세요.');
+$('#status').textContent=d.plan?d.plan.task+' · '+d.elapsed_ms+' ms':'문서 검색 결과 '+d.length+'건';
+if(d.answer){const a=add(out,'article');add(a,'h2','분석 결과');add(a,'div',d.answer);
+if(d.result){const rows=d.result.rows;
+if(rows.length){const t=add(add(a,'div'),'table');t.parentElement.className='scroll';const keys=Object.keys(rows[0]).filter(k=>k!=='version');const tr=add(t,'tr');keys.forEach(k=>add(tr,'th',k));for(const row of rows){const line=add(t,'tr');keys.forEach(k=>add(line,'td',row[k]??'—'))}add(a,'small','학습 버전 · '+rows[0].version)}
+const b=add(a,'details');add(b,'summary','조회 조건과 SQL');add(b,'pre',JSON.stringify(d.plan,null,2)+'\n'+d.result.sql+'\n'+JSON.stringify(d.result.params,null,2))}}
+const refs=add(out,'article');add(refs,'h2','관련 문서');(d.sources??d).forEach((v,i)=>{const l=add(refs,'a',(d.citations?.includes(i+1)?'인용 · ':'')+v.source);l.href='https://github.com/aosdbfc/LG_aimers_5th/blob/main/'+v.source;l.target='_blank';l.rel='noopener';add(refs,'p',v.text)})
+}catch(e){$('#status').textContent=e.message}finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+$('form').onsubmit=e=>{e.preventDefault();run('ask')};$('#search').onclick=()=>run('search')
+</script></html>

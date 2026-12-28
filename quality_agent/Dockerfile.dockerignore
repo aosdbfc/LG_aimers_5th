@@ -1,0 +1,11 @@
+**
+!quality_agent/
+!quality_agent/*.py
+!quality_agent/index.html
+!quality_agent/requirements.txt
+!docs/
+!docs/domain.md
+!docs/modeling.md
+!docs/column_dictionary.csv
+!data/
+!data/README.md

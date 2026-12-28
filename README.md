@@ -1,10 +1,50 @@
-# LG Aimers 5기 · 자동차 디스플레이 제조 데이터 파이프라인
+# LG Aimers 5기 · Qwen 제조 공정 품질 분석
 
-Dam, Fill1, Fill2, AutoClave의 공정 기록을 제품 행 단위로 연결하고 **검증을 통과한 동일 버전**으로 불량률을 집계하고 CatBoost를 평가합니다. 대회 CSV를 배치로 나누어 처리합니다. 배치 순서는 파일의 행 순서이며 실제 생산 시각과는 구분합니다.
+> 검사 100건 이상인 Dam 설비 중 불량률이 가장 높은 설비는 어디인가요? 그 설비에서 정상과 불량의 측정값은 얼마나 다른가요?
 
-[실행 및 장애 복구](docs/operations.md) · [입력 명세](data/README.md) · [컬럼 사전](docs/column_dictionary.csv) · [공정 해설](docs/domain.md) · [기존 모델링 가이드](docs/modeling.md)
+자동차 디스플레이 공정 기록을 검증해 PostgreSQL에 적재하고, 같은 데이터 버전으로 품질을 분석하고 CatBoost를 평가합니다. **Qwen은 질문을 해석하고, PostgreSQL은 수치를 계산합니다.** 화면에서 분석 조건, 표본 수, 실행 SQL과 문서 출처를 함께 확인할 수 있습니다.
 
-## 데이터 흐름
+[에이전트 실행](docs/agent.md) · [데이터 적재와 복구](docs/operations.md) · [컬럼 사전](docs/column_dictionary.csv) · [모델링](docs/modeling.md) · [통합 테스트](https://github.com/aosdbfc/LG_aimers_5th/actions/workflows/quality-agent.yml)
+
+## 질문별 분석 방식
+
+| 질문 예시 | 결과 |
+| --- | --- |
+| Dam Stage1 토출량은 어떤 값인가요? | 문서 검색과 인용 위치 |
+| 검사 100건 이상인 Dam 설비의 불량률 상위 5개는? | 설비별 검사 건수, 불량 건수, 불량률 |
+| 불량률이 가장 높은 Dam 설비에서 정상과 불량의 측정값 차이는? | 측정 항목별 유효 표본 수, 두 평균과 표준화한 차이 |
+| Fill1에서 결측률이 높은 열은? | 누락 건수와 전체 행 수를 합산한 결측률 |
+| 수기 데이터는 라인별로 몇 퍼센트 연결됐나요? | 결합 건수와 비율. 수기 결합을 실행한 경우에만 제공 |
+
+설비·라인·사양은 **Dam 기준**입니다. 네 공정의 측정값은 비교할 수 있지만 집단 간 차이만으로 불량의 원인을 확정하지 않습니다.
+
+```mermaid
+flowchart TD
+    A[FastAPI · 한국어 질문] --> B[BM25 · 문서와 컬럼 검색]
+    B --> C[Qwen · vLLM 분석 계획]
+    C --> D[문서 설명과 인용 검증]
+    C --> E[허용된 조건을 SQL로 변환]
+    C --> F[지원 범위 안내]
+    E --> G[PostgreSQL · 공개 학습 버전]
+    G --> H[결과 검증과 집계표]
+```
+
+[LangGraph 실행 흐름](quality_agent/graph.py) · [Text-to-SQL](quality_agent/queries.py) · [RAG 검색](quality_agent/retrieval.py) · [GPU 구성](compose.agent.yaml)
+
+## 시작하기
+
+1. **문서 검색**은 원본 데이터와 GPU 없이 실행됩니다. Python 3.11 별도 가상환경에서 아래 명령을 실행하고 [로컬 화면](http://localhost:8081)의 **문서 검색만**을 누릅니다.
+2. **품질 분석**은 아래 배치 적재를 마친 뒤 [Qwen 실행 가이드](docs/agent.md)에 따라 전용 조회 계정과 GPU 서버를 연결합니다.
+3. **모델 재평가**는 기존 노트북이나 아래 평가 명령을 사용합니다. 에이전트가 없어도 실행할 수 있습니다.
+
+```bash
+python -m pip install -r quality_agent/requirements.txt
+python -m uvicorn quality_agent.api:app --host 127.0.0.1 --port 8081
+```
+
+## 데이터 파이프라인
+
+대회 CSV를 원본 행 순서로 나눈 배치입니다. 이 순서를 실제 생산 시각으로 해석하지 않습니다. [원본 입력 명세](data/README.md)와 [공정 해설](docs/domain.md)을 참고하세요.
 
 ```mermaid
 flowchart TD
@@ -30,9 +70,9 @@ flowchart TD
 
 [컬럼 사전](docs/column_dictionary.csv)의 측정값 132개와 범주형 22개를 모델 입력 후보로 둡니다. 판정값과 추적용 키는 분리하고, 실제 변수 선택과 수치 변환은 기존 모델이 각 학습 fold에서 수행합니다.
 
-## 빠른 실행
+### 배치 적재와 테스트
 
-**원본 없이 테스트**하려면 Python 3.11 가상환경에서 아래 명령을 실행합니다. 테스트용 작은 입력은 임시 폴더에만 생성합니다.
+**원본 없이 테스트**하려면 에이전트와 분리한 Python 3.11 가상환경에서 아래 명령을 실행합니다. 테스트용 작은 입력은 임시 폴더에만 생성합니다.
 
 ```bash
 python -m pip install -r pipeline/requirements.txt pytest

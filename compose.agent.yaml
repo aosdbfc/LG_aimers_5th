@@ -1,0 +1,48 @@
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: quality_agent/Dockerfile
+    environment:
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:?Set AGENT_DB_PASSWORD}
+      QWEN_BASE_URL: ${QWEN_BASE_URL:-http://qwen:8000/v1}
+      QWEN_MODEL: ${QWEN_MODEL:-Qwen/Qwen3-4B-Instruct-2507}
+      QWEN_API_KEY: ${QWEN_API_KEY:-}
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  reader-init:
+    profiles: ["init"]
+    image: postgres:16
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${PGPASSWORD}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:?Set AGENT_DB_PASSWORD}
+    volumes: ["./quality_agent/reader.sql:/reader.sql:ro"]
+    command: ["psql", "-h", "postgres", "-U", "postgres", "-d", "manufacturing", "-f", "/reader.sql"]
+  qwen:
+    profiles: ["gpu"]
+    image: vllm/vllm-openai:v0.16.0
+    gpus: all
+    shm_size: 4gb
+    volumes: ["qwen_cache:/root/.cache/huggingface"]
+    command:
+      - --model
+      - ${QWEN_MODEL:-Qwen/Qwen3-4B-Instruct-2507}
+      - --max-model-len
+      - "8192"
+      - --gpu-memory-utilization
+      - "0.85"
+      - --generation-config
+      - vllm
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 5m
+volumes:
+  qwen_cache:
