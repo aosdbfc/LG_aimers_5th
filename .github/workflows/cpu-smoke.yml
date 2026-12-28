@@ -26,7 +26,7 @@ jobs:
                       'Equipment_Dam':f'D{i%2}','Wip Line_Dam':f'L{i%3}','Model.Suffix_Dam':'M1'})
                   writer.writerow(row)
           PY
-      - name: Start CPU stack and run live chat and SQL
+      - name: Start local-storage CPU stack and run live chat and SQL
         shell: pwsh
         run: ./Start-CPU.ps1
       - name: Evaluate six questions against CSV

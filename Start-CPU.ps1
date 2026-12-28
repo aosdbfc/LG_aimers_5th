@@ -33,9 +33,9 @@ try {
     if (-not (Test-Path data/train.csv -PathType Leaf)) { throw "Place the original train.csv in data/ first." }
     if ($Action -eq "Start") {
         Invoke-QualityCompose config -q
-        Invoke-QualityCompose up -d --wait postgres minio ollama
+        Invoke-QualityCompose up -d --wait postgres ollama
         Invoke-QualityCompose build pipeline agent cpu-check
-        Invoke-QualityCompose run --rm pipeline python -m pipeline run
+        Invoke-QualityCompose run --rm --no-deps -e MINIO_ENDPOINT= pipeline python -m pipeline run
         Invoke-QualityCompose run --rm reader-init
         Invoke-QualityCompose exec -T ollama ollama pull $Model
         Invoke-QualityCompose up -d --wait agent
