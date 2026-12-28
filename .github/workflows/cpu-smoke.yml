@@ -1,0 +1,38 @@
+name: Ollama CPU smoke
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cpu-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate a disposable contract fixture only
+        run: |
+          python3 - <<'PY'
+          import csv
+          with open('docs/column_dictionary.csv',encoding='utf-8-sig') as f:
+              columns=[r['column'] for r in csv.DictReader(f)]
+          with open('data/train.csv','w',newline='') as f:
+              writer=csv.DictWriter(f,fieldnames=columns)
+              writer.writeheader()
+              for i in range(240):
+                  row=dict.fromkeys(columns,'0')
+                  row.update({'Set ID':str(i),'target':'AbNormal' if i%5==0 else 'Normal',
+                      'Equipment_Dam':f'D{i%2}','Wip Line_Dam':f'L{i%3}','Model.Suffix_Dam':'M1'})
+                  writer.writerow(row)
+          PY
+      - name: Start CPU stack and run live chat and SQL
+        shell: pwsh
+        run: ./Start-CPU.ps1
+      - name: Evaluate six questions against CSV
+        shell: pwsh
+        run: ./Start-CPU.ps1 -Action Check
+      - name: Stop disposable stack
+        if: always()
+        shell: pwsh
+        run: ./Start-CPU.ps1 -Action Stop

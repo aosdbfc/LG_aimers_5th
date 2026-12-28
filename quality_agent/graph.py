@@ -30,6 +30,13 @@ class Explanation(BaseModel):
 
 
 def completion(system, data, schema):
+    backend = os.getenv("QWEN_BACKEND", "vllm")
+    if backend == "ollama":
+        from quality_agent.ollama_cpu import generate
+
+        return generate(system, data, schema)
+    if backend != "vllm":
+        raise ValueError("Unknown QWEN_BACKEND")
     url = os.getenv("QWEN_BASE_URL", "http://localhost:8000/v1").rstrip("/")
     headers = {}
     if token := os.getenv("QWEN_API_KEY"):

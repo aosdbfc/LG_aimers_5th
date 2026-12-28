@@ -1,4 +1,6 @@
-"""Live vLLM and PostgreSQL smoke checks. Never substitute a mock."""
+"""Live model and PostgreSQL smoke checks. Never substitute a mock."""
+
+import os
 
 from quality_agent.graph import ask, build_graph
 
@@ -19,6 +21,11 @@ def main():
         ):
             raise RuntimeError("No equipment data")
         print(task, response["elapsed_ms"], "ms", response["answer"])
+
+    if os.getenv("QWEN_BACKEND") == "ollama":
+        from quality_agent.ollama_cpu import verify_cpu
+
+        print("CPU:", verify_cpu())
 
 
 if __name__ == "__main__":

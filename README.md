@@ -6,6 +6,17 @@
 
 [에이전트 실행](docs/agent.md) · [데이터 적재와 복구](docs/operations.md) · [컬럼 사전](docs/column_dictionary.csv) · [모델링](docs/modeling.md) · [통합 테스트](https://github.com/aosdbfc/LG_aimers_5th/actions/workflows/quality-agent.yml)
 
+## 개인 PC에서 시작하기 · CPU + Ollama
+
+Windows에서 Docker Desktop을 실행하고 원본 `train.csv`를 `data/`에 넣은 뒤 저장소 루트의 PowerShell에서 실행합니다. Ollama와 Qwen3 1.7B는 컨테이너에 설치됩니다. NVIDIA GPU는 필요하지 않습니다.
+
+```powershell
+.\Start-CPU.ps1
+.\Start-CPU.ps1 -Action Check
+```
+
+[분석 화면](http://127.0.0.1:8081) · [Windows 실행과 합격 기준](docs/cpu.md) · [테스트 기록](https://github.com/aosdbfc/LG_aimers_5th/actions/workflows/cpu-smoke.yml)
+
 ## 질문별 분석 방식
 
 | 질문 예시 | 결과 |
@@ -34,7 +45,7 @@ flowchart TD
 ## 시작하기
 
 1. **문서 검색**은 원본 데이터와 GPU 없이 실행됩니다. Python 3.11 별도 가상환경에서 아래 명령을 실행하고 [로컬 화면](http://localhost:8081)의 **문서 검색만**을 누릅니다.
-2. **품질 분석**은 아래 배치 적재를 마친 뒤 [Qwen 실행 가이드](docs/agent.md)에 따라 전용 조회 계정과 GPU 서버를 연결합니다.
+2. **품질 분석**은 위 CPU 실행 방법을 따르거나 아래 배치 적재를 마친 뒤 [Qwen 실행 가이드](docs/agent.md)에 따라 전용 조회 계정과 GPU 서버를 연결합니다.
 3. **모델 재평가**는 기존 노트북이나 아래 평가 명령을 사용합니다. 에이전트가 없어도 실행할 수 있습니다.
 
 ```bash
